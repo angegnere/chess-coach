@@ -4287,8 +4287,9 @@ window.Chess=exports.Chess;})();
   }
   const ready = () => `${S.metas.length} partite, ${S.metas.filter(m => S.hist[m.id]).length} analizzate`;
   async function refresh(full) {
-    if (!S.user || S.busy) return;
-    S.busy = 1; S.last = Date.now();
+    const gen = S.gen;
+    if (!S.user || S.busy === gen) return;
+    S.busy = gen; S.last = Date.now();
     try {
       if (full) status('Cerco le partite…');
       const old = S.metas[0] && S.metas[0].id, list = await fetchGames(full ? +$('#mesi').value : 1);
@@ -4302,22 +4303,24 @@ window.Chess=exports.Chess;})();
       else if (newest && (full || newest.id !== old)) { select(newest.id); if (S.tab !== 'partita' && full) render(); if (!S.an[newest.id]) analyse(newest.id, true); }
       else if (full) render(); else drawList();
     } catch (e) {
-      status(e.code === 404 ? `Il profilo «${S.user}» non esiste su Chess.com.` : e.code === 429 ? 'Chess.com chiede di rallentare: riprova tra un minuto.' : `Non riesco a leggere Chess.com (${e.message}). Puoi usare «Incolla PGN».`, 1);
+      if (gen !== S.gen) return;
+      status(e.code === 404 ? `Il profilo «${S.user}» non esiste su Chess.com.` : e.code === 429 ? 'Chess.com chiede di rallentare: riprova tra un minuto.' : `Non riesco a leggere Chess.com (${e.message}). Puoi usare «Incolla».`, 1);
       if (S.tab === 'partita') render();
-    } finally { S.busy = 0; }
+    } finally { if (S.busy === gen) S.busy = 0; }
   }
 
   // ---------- analisi ----------
   const jobs = []; let running = null;
   function analyse(id, first) {
-    if (S.an[id] || (running && running.id === id) || jobs.includes(id)) return;
+    if (S.an[id] || (running && running.id === id && running.gen === S.gen)) return;
+    if (jobs.includes(id)) { if (first) { jobs.splice(jobs.indexOf(id), 1); jobs.unshift(id); } return; }
     first ? jobs.unshift(id) : jobs.push(id); pump();
   }
   async function pump() {
     if (running || !jobs.length) return;
     const id = jobs.shift(), m = S.metas.find(x => x.id === id), gen = S.gen;
     if (!m) return pump();
-    running = { id, p: 0 }; paintProgress(); const t0 = Date.now();
+    running = { id, p: 0, gen }; paintProgress(); const t0 = Date.now();
     try {
       const parsed = Core.parsePgn(m.pgn);
       const ev = await SF.game(parsed, p => { running.p = p; paintProgress(); }, () => gen !== S.gen);
