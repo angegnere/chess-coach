@@ -90,6 +90,8 @@ main{padding:0 24px 24px}footer{padding:14px 24px;color:var(--t2);font-size:12px
 .km{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;margin-bottom:8px}
 .tag{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;color:#1f1d1a;font-weight:900;font-size:14px}
 .mv{display:grid;grid-template-columns:34px 1fr 1fr;max-height:300px;overflow:auto;margin:0 -8px}.mv span{color:var(--t2);padding:5px 0 5px 8px}.mv button{background:none;box-shadow:none;border-radius:5px;text-align:left;padding:5px 8px}.mv button.on{background:var(--sf2);box-shadow:inset 0 -2px 0 var(--ac)}
+.nm{display:inline-flex;align-items:center;gap:4px;font-style:normal;flex:none}
+.lin{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.lin span{color:var(--t2);margin-left:4px}.lin button{padding:7px 11px 9px}.lin button.on{background:var(--tx);color:var(--ink)}
 .strip{display:none}.strip em,.mv em{font-style:normal;font-weight:900;margin-left:4px}
 .fb{border-radius:8px;padding:14px 16px;background:var(--sf2);margin:10px 0}.fb p:last-child{margin:0}
 progress{appearance:none;width:100%;height:10px;border:0;border-radius:5px;background:var(--sf2);overflow:hidden}progress::-webkit-progress-bar{background:var(--sf2)}progress::-webkit-progress-value{background:var(--ac);border-radius:5px}progress::-moz-progress-bar{background:var(--ac)}
@@ -111,7 +113,7 @@ button.lnk[data-p]{box-shadow:none;padding:0;min-height:0;font-size:inherit}butt
 @media(min-width:761px){
 body{display:grid;grid-template-columns:196px minmax(0,1fr);grid-template-rows:auto 1fr auto}header{grid-row:1/4;position:sticky;top:0;height:100vh;overflow:auto;background:var(--sf);padding:16px 12px;display:flex;flex-direction:column;gap:18px}#status,main,footer{grid-column:2}
 nav{display:flex;flex-direction:column;gap:2px}nav button{display:flex;align-items:center;gap:12px;font-size:17px;padding:11px 12px;text-align:left}nav button[aria-selected=true]{background:var(--sf2);color:#fff}
-#who{margin-top:auto;flex-direction:column}#who>*{width:100%}#nextE{order:2}#toSum{display:none}.nav{gap:6px}.nav button{padding-left:10px;padding-right:10px;font-size:14px}}
+#who{margin-top:auto;flex-direction:column}#who>*{width:100%}#toSum{display:none}.nav button[data-n]{min-width:40px}.nav{gap:6px}.nav button{padding-left:10px;padding-right:10px;font-size:14px}}
 @media(min-width:761px) and (max-width:1270px){.g3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.g3>.side{grid-column:1/-1;order:3}.list{max-height:320px}}
 @media(max-width:760px){
 body{padding-bottom:calc(62px + env(safe-area-inset-bottom));font-size:16px}.mb{display:inline-block}.bi.mb{display:inline-flex}.solopc{display:none!important}
@@ -126,8 +128,8 @@ main{padding:0 0 12px}#status{padding:8px 14px;font-size:13px}#status:not(.err){
 .g3>.side{order:0}.ptop.mb{display:flex}.ptop button{flex:none}.ptop{margin-top:10px}#v-aperture .ctl{margin-left:14px;margin-right:14px}#v-aperture .panel .ctl{margin-left:0;margin-right:0}.apw .bi{flex:1 1 100%}.ptop,.bub{margin-left:14px;margin-right:14px}#rep .bub{margin:0 0 16px}
 .bw{grid-template-columns:minmax(0,1fr);gap:0}.bw .bar{height:12px;border-radius:0}.bar i,.bar.fl i{top:0;bottom:0;right:auto;left:0;height:auto;width:var(--v,50%)}.board{border-radius:0}
 .strip{display:flex;overflow-x:auto;gap:2px;align-items:center;padding:3px 12px;scrollbar-width:none;background:var(--sf)}.strip span{color:var(--t2);font-size:14px;margin-left:6px}.strip button{background:none;box-shadow:none;padding:4px 8px;white-space:nowrap;min-height:40px;border-radius:6px}.strip button.on{background:var(--sf2)}
-.graph{margin:0}.graph svg{border-radius:0}.sum #bub,.sum .bw,.sum .strip,.sum .nav{display:none}.rev.m-view #rep{display:none}
-.nav{position:sticky;bottom:calc(60px + env(safe-area-inset-bottom));z-index:20;background:var(--bg);padding:10px 14px;margin:0;flex-wrap:nowrap;gap:8px}.nav button{padding:6px 8px 9px;font-size:12px;line-height:1.1;flex:1 1 0;min-height:56px}.nav .bi{flex-direction:column;gap:4px}.nav .bi .i{width:20px;height:20px}.nav button[data-n]{flex:1 0 50px;font-size:19px;order:9}.nav .sp{display:none}.m-try .nav,.m-try .graph,.m-play .graph,.m-free .graph{display:none}
+.graph{margin:0}.graph svg{border-radius:0}.sum #bub,.sum .bw,.sum .strip,.sum .nav{display:none}.rev.m-view #rep,.rev.m-linea #rep{display:none}.rev #lst,.sum #toSum{display:none}
+.nav{position:sticky;bottom:calc(60px + env(safe-area-inset-bottom));z-index:20;background:var(--bg);padding:10px 14px;margin:0;flex-wrap:nowrap;gap:8px}.nav button{padding:6px 8px 9px;font-size:12px;line-height:1.1;flex:1 1 0;min-height:56px}.nav .bi{flex-direction:column;gap:4px;padding-left:3px;padding-right:3px;flex:1.15 1 0}.nav .bi .i{width:20px;height:20px}.nav button[data-n]{flex:1 0 50px;font-size:19px;order:9}.nav .sp{display:none}.m-try .nav,.m-try .graph,.m-play .graph,.m-free .graph{display:none}
 .inrev header,.inrev footer{display:none}.inrev{padding-bottom:0!important}.inrev .nav{bottom:0;padding-bottom:calc(10px + env(safe-area-inset-bottom))}#toSum{flex:none}.inrev main{padding-top:env(safe-area-inset-top)}
 #pt #bub .say,#v-aperture .say{height:88px;overflow:auto;font-size:15px;line-height:1.3;align-items:safe center}#bub .av,#v-aperture .av,#v-esercizi .av{width:36px;height:36px}#bub button{padding:8px 11px 11px;font-size:14px}
 .hb{grid-template-columns:128px 1fr 48px}.stk td:first-child{width:42%}
@@ -4210,7 +4212,7 @@ window.Chess=exports.Chess;})();
   };
   const AV = '<span class="av cg-wrap" aria-hidden="true"><piece class="knight white"></piece></span>', coach = (html, cl = '') => `${AV}<div class="say ${cl}">${html}</div>`;
   // Icone dei pulsanti: un'icona e una parola, mai una frase
-  const I = { agg: 'M20 11a8 8 0 1 0-2 6M20 5v6h-6', play: 'M7 4l13 8-13 8z', lente: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4', idea: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 2h6s0-1 1-2a6 6 0 0 0-4-10z', occhio: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
+  const I = { stella: 'M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1-5.4-3-5.4 3 1.1-6.1-4.5-4.2 6.1-.8z', pausa: 'M8 5v14M16 5v14', agg: 'M20 11a8 8 0 1 0-2 6M20 5v6h-6', play: 'M7 4l13 8-13 8z', lente: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4', idea: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 2h6s0-1 1-2a6 6 0 0 0-4-10z', occhio: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
     dx: 'M5 12h14M13 6l6 6-6 6', sx: 'M19 12H5M11 6l-6 6 6 6', undo: 'M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3', copia: 'M9 9h11v11H9zM5 15H4V4h11v1', stop: 'M6 6h12v12H6z', x: 'M6 6l12 12M18 6L6 18', ok: 'M5 12l5 5L20 7', lista: 'M4 6h16M4 12h16M4 18h16',
     err: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8v5M12 16v.5', gira: 'M8 20V4M8 4L4 8M8 4l4 4M16 4v16M16 20l4-4M16 20l-4-4', piu: 'M12 5v14M5 12h14', mira: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', libro: 'M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14',
     dati: 'M5 20V10M12 20V4M19 20v-7', scac: 'M4 4h16v16H4zM4 12h16M12 4v16', giu: 'M12 4v12M6 11l6 6 6-6M5 21h14', su: 'M12 17V5M6 10l6-6 6 6M5 21h14', link: 'M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1', chev: 'M9 5l7 7-7 7' };
@@ -4391,9 +4393,9 @@ window.Chess=exports.Chess;})();
       return;
     }
     v.innerHTML = `<div class="g3" id="pt"><aside class="panel side" id="side"><div class="ctl" style="margin:0"><h3 style="margin:0">Le tue partite</h3><span class="sp"></span>${bt('id="upd"', 'agg', 'Aggiorna')}${bt('id="lstX"', 'x', 'Chiudi', 'mb')}</div><div class="list" id="glist"></div></aside>
-      <div class="mid"><div class="ptop">${bt('id="lst"', 'lista', 'Partite', 'mb')}<p class="sm" id="ptop"></p></div><div class="bub" id="bub" aria-live="polite"></div>
+      <div class="mid"><div class="ptop">${bt('id="lst"', 'lista', 'Partite', 'mb')}${bt('id="toSum"', 'dati', 'Riepilogo', 'mb')}<p class="sm" id="ptop"></p></div><div class="bub" id="bub" aria-live="polite"></div>
       <div class="bw"><div class="bar" id="bar"><i></i></div><div id="bd"></div></div><div class="strip" id="strip"></div>
-      <div class="ctl nav">${bt('id="toSum"', 'dati', 'Riepilogo', 'mb')}<button data-n="0" class="solopc" aria-label="Inizio">⏮</button><button data-n="-1" aria-label="Indietro">◀</button><button data-n="1" class="pri" aria-label="Avanti">▶</button><button data-n="end" class="solopc" aria-label="Fine">⏭</button>${bt('id="nextE" title="Vai al tuo prossimo errore"', 'err', 'Errori')}<span class="num solopc" id="evt"></span><span class="sp"></span><button id="flip" class="solopc" aria-label="Gira la scacchiera" title="Gira la scacchiera">${ico('gira')}</button>${bt('id="play" title="Continua da questa posizione contro Stockfish"', 'play', 'Gioca')}</div>
+      <div class="ctl nav"><button data-n="0" class="solopc" aria-label="Inizio">⏮</button><button data-n="-1" aria-label="Indietro">◀</button><button data-n="1" class="pri" aria-label="Avanti">▶</button><button data-n="end" class="solopc" aria-label="Fine">⏭</button>${bt('id="mig" title="Mostra la mossa migliore e come prosegue"', 'stella', 'Migliore')}${bt('id="nextE" title="Vai al tuo prossimo errore"', 'err', 'Errori')}<span class="num solopc" id="evt"></span><span class="sp"></span><button id="flip" class="solopc" aria-label="Gira la scacchiera" title="Gira la scacchiera">${ico('gira')}</button>${bt('id="play" title="Continua da questa posizione contro Stockfish"', 'play', 'Gioca')}</div>
       <div class="graph" id="graph"></div></div><div class="panel" id="rep"></div></div>`;
     board = new Board($('#bd'), onPartitaMove); board.o = P.m.me;
     drawList(); drawReport(); goto(P.ply);
@@ -4405,6 +4407,7 @@ window.Chess=exports.Chess;})();
     const b = $('#bub'); if (!b) return;
     const r = report(), box = (k, t, x, btn = '') => { b.innerHTML = coach(`${k && CLASSI[k] ? `<span class="ic c-${k}">${CLASSI[k][1]}</span>` : ''}<div><b>${t}</b> ${x}</div>${btn}`); };
     if (P.mode === 'try') { const f = P.fb; return box('', `Mossa ${moveNo(P.e.ply)} Cosa giochi?`, f ? `<span class="${f.ok ? 'yes' : f.ok === 0 ? 'nope' : ''}">${f.txt}</span>` : `In partita hai scelto ${fig(esc(P.e.san))}. Vale ogni mossa buona.`); }
+    if (P.mode === 'linea') { const [t, x] = lineText(); return box(P.L.k === 1 ? 'migliore' : '', t, x, P.L.mv.length > 1 ? bt('id="auto"', P.auto ? 'pausa' : 'play', P.auto ? 'Pausa' : 'Avvia') : ''); }
     if (P.mode !== 'view') return box('', P.mode === 'play' ? 'Continua contro Stockfish.' : 'Stai provando una variante.', P.v.end || (P.mode === 'play' ? 'Tocca a chi ha il tratto.' : 'Muovi liberamente per entrambi.'));
     if (!r) return box('', 'Analisi non ancora pronta.', 'Intanto puoi scorrere le mosse.');
     if (!P.ply) return box('', 'Inizio partita.', 'Vai avanti: commento ogni mossa.');
@@ -4414,7 +4417,52 @@ window.Chess=exports.Chess;})();
       || (e ? `${/apertura|finale|posizionale/.test(e.type) ? `Passi da ${mio(r.ev[i])} a ${mio(r.ev[i + 1])}.` : esc(e.text)}${al ? ` Meglio ${al}.` : ''}` : mine ? `Meglio ${al}.` : `L’avversario sbaglia${al ? `, era meglio ${al}` : ''}.${P.ply < P.moves.length ? ' Come ne approfitti?' : ''}`);
     box(k, t, x, e && e.best ? `<button data-km="${i}">Riprova</button>` : '');
   }
-  function stopMode() { if (P) { P.mode = 'view'; P.v = null; P.fb = null; } }
+  // ---------- linea migliore: la mossa giusta e come prosegue ----------
+  const lineFen = (k = P.L.k) => (k ? P.L.mv[k - 1].after : P.L.fen);
+  async function openLine() {
+    const r = report(); if (!r) return;
+    const i = P.mode === 'try' ? P.e.ply : P.ply - 1, q = Math.max(0, i), fen = P.fens[q];
+    if (!r.ev[q].b) return;
+    clearTimeout(P.auto); stopMode(); const cur = P, L = { i, fen, k: 0, mv: Core.playLine(fen, [r.ev[q].b]), e: r.ev[q], wait: true };
+    Object.assign(P, { mode: 'linea', rev: true, L, ply: i + 1 }); drawReport(); showLine(0); setTimeout(() => P === cur && P.L === L && !L.k && showLine(1), 350);
+    // la linea completa si calcola al momento: nell'analisi salvata c'è solo la prima mossa
+    try {
+      const x = await SF.solo.eval(fen, 'depth 20 movetime 1300'); let mv = Core.playLine(fen, x.pv, 11);
+      if (mv.length < 2 || Core.uciOf(mv[0]) !== r.ev[q].b) { const y = await SF.solo.eval(L.mv[0].after, 'depth 18 movetime 900'); mv = [...L.mv, ...Core.playLine(L.mv[0].after, y.pv, 10)]; }
+      while (mv.length > 3 && mv.at(-1).captured) mv.pop();
+      if (P === cur && P.L === L) { L.mv = mv; L.wait = false; drawReport(); showLine(L.k, true); }
+    } catch (e) { if (P === cur && P.L === L) { L.wait = false; drawReport(); } }
+  }
+  function showLine(k, quiet) {
+    const L = P.L; k = Math.max(0, Math.min(L.mv.length, k)); const m = L.mv[k - 1], n = L.mv[k];
+    const st = { o: board.o, move: 'both', anim: !quiet && k === L.k + 1, last: m && [m.from, m.to], arrows: n ? [{ u: Core.uciOf(n), k: 'g' }] : [] };
+    if (k === 1) st.mark = { s: m.to, k: 'migliore', t: '★' };
+    L.k = k; board.set(lineFen(), st); paintEval(L.e); bubble();
+    document.querySelectorAll('[data-lk]').forEach(b => b.classList.toggle('on', +b.dataset.lk === k));
+    const so = $('.strip .on'); if (so) { const q = so.parentNode; q.scrollLeft = so.offsetLeft - q.offsetLeft - q.clientWidth / 2 + so.offsetWidth / 2; }
+    if (k >= L.mv.length && !L.wait) stopAuto();
+  }
+  function stopAuto() { clearTimeout(P.auto); P.auto = 0; const b = $('#auto'); if (b) b.innerHTML = ico('play') + '<span>Avvia</span>'; }
+  function autoLine() {
+    const cur = P, L = P.L; if (P.auto) return stopAuto();
+    if (L.k >= L.mv.length) showLine(0);
+    const step = () => { if (P !== cur || P.L !== L || !P.auto) return; showLine(L.k + 1); if (P.auto) P.auto = setTimeout(step, 1100); };
+    P.auto = setTimeout(step, 500); bubble();
+  }
+  function lineText() {
+    const L = P.L, r = report(), me = P.m.me, mio = v => fmtEval(me === 'w' ? v : v.m != null ? { m: -v.m } : { c: -v.c }), pl = P.moves[L.i], b = L.mv[0], S1 = fig(esc(b.san)), n = L.mv.length, m = L.mv[L.k - 1];
+    if (L.k <= 1) {
+      if (!pl || L.i < 0) return [S1 + '.', 'È la mossa consigliata qui.'];
+      if (pl.san === b.san) return [S1 + '.', pl.color === me ? 'L’hai già giocata: ecco come prosegue.' : 'L’avversario l’ha trovata: ecco come prosegue.'];
+      return [S1 + '.', pl.color === me ? `Saresti a ${mio(L.e)} invece di ${mio(r.ev[L.i + 1])}.` : `Così l’avversario ti teneva a ${mio(L.e)}, invece di ${mio(r.ev[L.i + 1])}.`];
+    }
+    const ply = Math.max(0, L.i) + L.k - 1, t = `${moveNo(ply)} ${fig(esc(m.san))}`;
+    if (L.k < n || L.wait) return [t, m.color === me ? 'La tua mossa.' : 'La risposta migliore dell’avversario.'];
+    const d = Core.material(lineFen(n), me) - Core.material(L.fen, me);
+    return [t, d >= 1 ? `Fine della linea: guadagni ${d} ${d === 1 ? 'punto' : 'punti'} di materiale.` : d <= -1 ? `Fine della linea: cedi ${-d} ${d === -1 ? 'punto' : 'punti'}, ma è il meglio possibile.` : 'Fine della linea: materiale pari, conta la posizione.'];
+  }
+  const lineBtns = () => P.L.mv.map((m, j) => { const ply = Math.max(0, P.L.i) + j; return `<i class="nm">${ply % 2 && j ? '' : `<span>${(ply >> 1) + 1}${ply % 2 ? '…' : '.'}</span>`}<button data-lk="${j + 1}" class="${P.L.k === j + 1 ? 'on' : ''}">${fig(esc(m.san))}</button></i>`; }).join('') + (P.L.wait ? '<span>calcolo…</span>' : '');
+  function stopMode() { if (P) { clearTimeout(P.auto); P.auto = 0; P.L = null; } if (P) { P.mode = 'view'; P.v = null; P.fb = null; } }
   function goto(n) {
     if (!P) return;
     P.ply = Math.max(0, Math.min(P.moves.length, n));
@@ -4467,7 +4515,8 @@ window.Chess=exports.Chess;})();
     const el = $('#rep'); if (!el || !P) return;
     const { m } = P, r = report(); setView(); bubble();
     $('#ptop').innerHTML = `${resBox(m.res)} contro <b>${esc(m.opp)}</b> ${m.opR || ''} <span class="solopc">· ${HOW[m.how] || ''} · ${esc(apre(m))} ${/^https:\/\/www\.chess\.com\//.test(m.url || '') ? `· <a href="${esc(m.url)}" target="_blank" rel="noopener">apri su Chess.com</a>` : ''}</span>`;
-    $('#strip').innerHTML = P.moves.map((mv, i) => { const k = P.cl && P.cl[i]; return `${i % 2 ? '' : `<span>${i / 2 + 1}.</span>`}<button data-p="${i + 1}">${fig(esc(mv.san))}${k && /gen|grande|imp|manc|err|grave/.test(k) ? `<em class="t-${k}">${CLASSI[k][1]}</em>` : ''}</button>`; }).join('');
+    const mg = $('#mig'); mg.innerHTML = P.mode === 'linea' ? ico('x') + '<span>Esci</span>' : ico('stella') + '<span>Migliore</span>'; mg.hidden = !r;
+    $('#strip').innerHTML = P.mode === 'linea' ? lineBtns() : P.moves.map((mv, i) => { const k = P.cl && P.cl[i]; return `${i % 2 ? '' : `<span>${i / 2 + 1}.</span>`}<button data-p="${i + 1}">${fig(esc(mv.san))}${k && /gen|grande|imp|manc|err|grave/.test(k) ? `<em class="t-${k}">${CLASSI[k][1]}</em>` : ''}</button>`; }).join('');
     if (P.mode !== 'view') return drawMode(el);
     if (!r) {
       const busy = (running && running.id === m.id) || jobs.includes(m.id);
@@ -4487,9 +4536,10 @@ window.Chess=exports.Chess;})();
       <div class="ctl">${bt('id="copyAI"', 'copia', 'Copia')}<span class="sm mut" id="cpm">La partita già spiegata, da incollare in Claude o Gemini.</span></div>`;
   }
   function drawMode(el) {
+    if (P.mode === 'linea') { el.innerHTML = `<h2>Come prosegue</h2><p class="mut">Le mosse migliori per entrambi. Tocca una mossa per vederla, oppure muovi tu un pezzo per provare altro.</p><div class="lin">${lineBtns()}</div>`; return; }
     if (P.mode === 'try') {
       const e = P.e;
-      el.innerHTML = `${P.shown ? solution(e) : `<div class="ctl">${bt('id="hint"', 'idea', 'Indizio')}${bt('id="sol"', 'occhio', 'Soluzione')}</div>`}
+      el.innerHTML = `${P.shown ? solution(e) + `<div class="ctl">${bt('id="svil"', 'stella', 'Sviluppo')}</div>` : `<div class="ctl">${bt('id="hint"', 'idea', 'Indizio')}${bt('id="sol"', 'occhio', 'Soluzione')}</div>`}
         <div class="ctl">${nextKey() != null ? bt('id="nextK"', 'dx', 'Avanti', P.shown ? 'pri' : '') : bt('id="nextK"', 'ok', 'Fine', P.shown ? 'pri' : '')}${bt('id="back"', 'x', 'Esci')}</div>`;
     } else {
       el.innerHTML = `<p class="mut">${P.mode === 'play' ? 'Il motore risponde a un livello vicino al tuo (minimo 1320).' : 'La barra mostra la valutazione di ogni posizione.'}</p><p>${P.v.mv.map(x => fig(esc(x.san))).join(' ')}</p><p class="sm" id="vbest"></p><div class="ctl">${bt('id="undo"' + (P.v.mv.length ? '' : ' disabled'), 'undo', 'Annulla')}${bt('id="back"', 'x', 'Esci', 'pri')}</div>`;
@@ -4520,6 +4570,7 @@ window.Chess=exports.Chess;})();
       if (j.ok) { P.shown = true; showTry([{ u: uci, k: 'g' }]); } else showTry(j.reply ? [{ u: j.reply, k: 'r' }] : []);
       return drawReport();
     }
+    if (P.mode === 'linea') { const fen = lineFen(); stopMode(); Object.assign(P, { mode: 'free', rev: true, v: { fen, mv: [] } }); }
     if (P.mode === 'view') Object.assign(P, { mode: 'free', rev: true, v: { fen: P.fens[P.ply], mv: [] } });
     pushVar(uci);
   }
@@ -4549,6 +4600,8 @@ window.Chess=exports.Chess;})();
   $('#v-partita').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
     if (d.g) { select(d.g); scrollTo(0, 0); if (!S.an[d.g]) analyse(d.g, true); return; }
+    if (d.lk) { stopAuto(); return showLine(+d.lk); }
+    if (d.n != null && P.mode === 'linea') { stopAuto(); return showLine(d.n === '0' ? 0 : d.n === 'end' ? 99 : P.L.k + +d.n); }
     if (d.n != null) { const w = P.mode !== 'view' || !P.rev; stopMode(); P.rev = true; if (w) drawReport(); return goto(d.n === '0' ? 0 : d.n === 'end' ? P.moves.length : P.ply + +d.n); }
     if (d.p) return openRev(+d.p);
     if (d.km) return tryKey(+d.km);
@@ -4557,13 +4610,16 @@ window.Chess=exports.Chess;})();
       case 'upd': return refresh(false);
       case 'lst': return $('#side').classList.add('open');
       case 'lstX': return $('#side').classList.remove('open');
+      case 'mig': if (P.mode === 'linea') { const n = P.ply; stopMode(); drawReport(); return goto(n); } return openLine();
+      case 'svil': return openLine();
+      case 'auto': return autoLine();
       case 'start': return openRev(innerWidth < 760 ? 1 : Math.min(1, P.moves.length));
       case 'toSum': stopMode(); P.rev = false; drawReport(); return scrollTo(0, 0);
       case 'nextE': { const r = report(), e = r && r.errs.find(x => x.ply >= P.ply && x.sev >= 1); if (e) return openRev(e.ply + 1); return ($('#bub').innerHTML = coach('<div><b>Nessun altro tuo errore</b> da qui alla fine.</div>')); }
       case 'go': analyse(P.m.id, true); return drawReport();
       case 'flip': board.o = Core.other(board.o); board.st.o = board.o; board.draw(); $('#bar').classList.toggle('fl', board.o === 'b'); return;
       case 'back': stopMode(); drawReport(); return goto(P.ply);
-      case 'play': { const fen = P.mode === 'try' ? P.e.fen : P.v ? varFen() : P.fens[P.ply]; P.mode = 'play'; P.rev = true; P.v = { fen, mv: [], me: fen.split(' ')[1] }; board.o = P.v.me; return showVar(); }
+      case 'play': { const fen = P.mode === 'try' ? P.e.fen : P.mode === 'linea' ? lineFen() : P.v ? varFen() : P.fens[P.ply]; clearTimeout(P.auto); P.auto = 0; P.L = null; P.mode = 'play'; P.rev = true; P.v = { fen, mv: [], me: fen.split(' ')[1] }; board.o = P.v.me; return showVar(); }
       case 'undo': P.v.mv.pop(); if (P.mode === 'play' && P.v.mv.length % 2) P.v.mv.pop(); return showVar();
       case 'hint': { const mv = Core.playLine(P.e.fen, [P.e.best])[0]; P.fb = { txt: `Guarda ${({ p: 'il pedone', n: 'il cavallo', b: 'l’alfiere', r: 'la torre', q: 'la donna', k: 'il re' })[mv.piece]} in ${mv.from}. ${TYPES[P.e.type].regola}` }; return drawReport(); }
       case 'sol': if (!P.graded) { P.graded = true; grade(P.m.id + ':' + P.e.ply, 0); } P.shown = true; P.fb = null; drawReport(); return showTry([{ u: P.e.best, k: 'g' }, { u: P.e.played, k: 'r' }]);
@@ -4806,6 +4862,7 @@ window.Chess=exports.Chess;})();
   addEventListener('keydown', e => {
     if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || document.querySelector('dialog[open]')) return;
     const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!d) return;
+    if (S.tab === 'partita' && P && P.mode === 'linea') { e.preventDefault(); stopAuto(); return showLine(P.L.k + d); }
     if (S.tab === 'partita' && P) { e.preventDefault(); const w = P.mode !== 'view'; stopMode(); if (w) drawReport(); P.rev = true; goto(P.ply + d); }
     if (S.tab === 'aperture' && A.vista === 'corso' && O && O.mode === 'impara') { e.preventDefault(); const n = O.i + d; if (n >= 0 && n <= O.l.mosse.length) { O.i = n; renderAperture(); } }
   });
